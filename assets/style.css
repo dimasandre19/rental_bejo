@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
+
+:root {
+    --navy-dark: #0f172a;
+    --navy-mid: #1e293b;
+    --brand-blue: #2563eb;
+    --brand-blue-hover: #1d4ed8;
+    --surface-bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --border-soft: #e2e8f0;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--surface-bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+/* Top Navbar */
+.topbar {
+    background: var(--navy-dark);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.85rem 0;
+}
+
+.brand-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #fff !important;
+}
+
+.brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+}
+
+.brand-title {
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.4px;
+    line-height: 1.1;
+}
+
+.brand-sub {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.nav-menu .nav-link {
+    color: #cbd5e1;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    margin: 0 3px;
+}
+
+.nav-menu .nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-menu .nav-link.active {
+    color: #fff;
+    background: var(--brand-blue);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+/* Hero Banner Header */
+.page-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%);
+    color: #fff;
+    padding: 2rem 0 3.5rem 0;
+    margin-bottom: -2rem;
+}
+
+/* KPI Stat Cards */
+.kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 1.25rem 1.4rem;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+}
+
+.kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+/* Panel Cards */
+.panel-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 1.15rem 1.5rem;
+    border-bottom: 1px solid var(--border-soft);
+    background: #ffffff;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.panel-body {
+    padding: 1.5rem;
+}
+
+/* Form Elements */
+.form-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0.4rem;
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.92rem;
+    color: var(--text-dark);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--brand-blue);
+    box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.14);
+}
+
+.btn-brand {
+    background: var(--brand-blue);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.7rem 1.2rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    transition: all 0.2s;
+}
+
+.btn-brand:hover {
+    background: var(--brand-blue-hover);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* Table Styling */
+.table-clean thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 0.95rem 1.1rem;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.table-clean tbody td {
+    padding: 1rem 1.1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.92rem;
+}
+
+.table-clean tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Indonesian Plate Badge */
+.plate-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 0.8rem;
+    background: #ffffff;
+    color: #0f172a;
+    border: 2px solid #0f172a;
+    border-radius: 6px;
+    padding: 3px 9px;
+    display: inline-block;
+    letter-spacing: 0.6px;
+    box-shadow: 0 2px 0 #0f172a;
+}
+
+/* Status Pills */
+.pill-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.pill-ready {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pill-rented {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.pill-running {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Login Page */
+.login-bg {
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, #1e3a8a, #0f172a 60%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.login-card {
+    background: #ffffff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    padding: 2.4rem;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+}
