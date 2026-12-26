@@ -30,138 +30,149 @@ if (isset($_GET['edit'])) {
     $editData = $stmt->fetch();
 }
 
-$mobilList = $pdo->query("SELECT * FROM mobil ORDER BY id_mobil DESC")->fetchAll();
+$mobilList = $pdo->query("SELECT * FROM mobil ORDER BY id_mobil ASC")->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Armada Mobil - Rental Bejo</title>
+    <title>Garasi Armada - Rentalinaja</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="assets/style.css" rel="stylesheet">
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg topbar sticky-top">
-    <div class="container">
-        <a class="brand-wrap" href="index.php">
-            <span class="brand-badge"><i class="bi bi-car-front-fill"></i></span>
-            <div>
-                <div class="brand-title">Rental Bejo</div>
-                <div class="brand-sub">Fleet Management</div>
+<div class="cockpit-shell">
+    <aside class="side-rail">
+        <div>
+            <a href="index.php" class="brand-cockpit">
+                <span class="brand-emblem"><i class="bi bi-speedometer2"></i></span>
+                <div>
+                    <div class="font-display fw-bold fs-5 lh-1">Rentalinaja</div>
+                    <small class="font-mono text-warning" style="font-size: 0.68rem;">COCKPIT v2.0</small>
+                </div>
+            </a>
+
+            <div class="rail-label">Menu Operasional</div>
+            <nav>
+                <a href="index.php" class="rail-link"><i class="bi bi-grid-1x2-fill"></i> Command Center</a>
+                <a href="mobil.php" class="rail-link active"><i class="bi bi-car-front-fill"></i> Garasi Armada</a>
+                <a href="penyewa.php" class="rail-link"><i class="bi bi-person-vcard-fill"></i> Data Penyewa</a>
+            </nav>
+        </div>
+
+        <div class="pt-3 border-top border-secondary border-opacity-25">
+            <div class="px-2 mb-3">
+                <div class="small text-secondary">Operator Aktif</div>
+                <div class="fw-semibold text-truncate"><?= htmlspecialchars($_SESSION['nama_lengkap']) ?></div>
             </div>
-        </a>
-        <div class="d-flex align-items-center gap-3 ms-auto">
-            <div class="navbar-nav nav-menu flex-row">
-                <a class="nav-link" href="index.php"><i class="bi bi-grid-1x2 me-1"></i> Dashboard</a>
-                <a class="nav-link active" href="mobil.php"><i class="bi bi-car-front me-1"></i> Armada Mobil</a>
-                <a class="nav-link" href="penyewa.php"><i class="bi bi-people me-1"></i> Data Penyewa</a>
-            </div>
-            <a href="logout.php" class="btn btn-sm btn-outline-danger rounded-3 fw-semibold" onclick="return confirm('Keluar dari sistem?')">
-                <i class="bi bi-box-arrow-right me-1"></i> Logout
+            <a href="logout.php" class="btn btn-outline-danger btn-sm w-100 rounded-3 fw-semibold" onclick="return confirm('Keluar dari sistem?')">
+                <i class="bi bi-box-arrow-left me-1"></i> Keluar Sesi
             </a>
         </div>
-    </div>
-</nav>
+    </aside>
 
-<div class="page-hero">
-    <div class="container">
-        <h3 class="fw-bold mb-1">Manajemen Armada Mobil</h3>
-        <p class="text-white-50 mb-0 small">Tambah unit kendaraan baru, atur tarif sewa harian, dan perbarui status ketersediaan unit.</p>
-    </div>
-</div>
+    <main class="main-deck">
+        <div class="mb-4">
+            <h3 class="fw-bold mb-1">Garasi Armada Kendaraan</h3>
+            <p class="text-secondary small mb-0">Kelola spesifikasi unit, nomor pelat, tarif harian, dan status ketersediaan.</p>
+        </div>
 
-<div class="container pb-5">
-    <div class="row g-4">
-        <div class="col-lg-4">
-            <div class="panel-card">
-                <div class="panel-header">
-                    <span>
-                        <i class="bi <?= $editData ? 'bi-pencil-square text-warning' : 'bi-plus-circle-fill text-primary' ?> me-2"></i>
-                        <?= $editData ? 'Edit Unit Mobil' : 'Tambah Armada Baru' ?>
-                    </span>
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="bento-box">
+                    <div class="bento-header">
+                        <span class="fw-bold">
+                            <i class="bi <?= $editData ? 'bi-pencil-square text-warning' : 'bi-plus-square-fill text-warning' ?> me-2"></i>
+                            <?= $editData ? 'Modifikasi Unit' : 'Registrasi Unit Baru' ?>
+                        </span>
+                    </div>
+                    <div class="bento-body">
+                        <form method="POST">
+                            <?php if ($editData): ?>
+                                <input type="hidden" name="id_mobil" value="<?= $editData['id_mobil'] ?>">
+                            <?php endif; ?>
+                            <div class="mb-3">
+                                <label class="form-label">Model / Merek Mobil</label>
+                                <input type="text" name="mobil" class="form-control" placeholder="Contoh: Innova Zenix" value="<?= $editData['mobil'] ?? '' ?>" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Nomor Pelat</label>
+                                <input type="text" name="plat_nomor" class="form-control font-mono text-uppercase" placeholder="B 1234 EKA" value="<?= $editData['plat_nomor'] ?? '' ?>" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Tarif Sewa / Hari (Rp)</label>
+                                <input type="number" name="harga_sewa" class="form-control font-mono" step="50000" min="0" value="<?= $editData['harga_sewa'] ?? '350000' ?>" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Status Unit</label>
+                                <select name="status" class="form-select">
+                                    <option value="Tersedia" <?= ($editData['status'] ?? '') == 'Tersedia' ? 'selected' : '' ?>>Tersedia</option>
+                                    <option value="Disewa" <?= ($editData['status'] ?? '') == 'Disewa' ? 'selected' : '' ?>>Disewa</option>
+                                </select>
+                            </div>
+                            <?php if ($editData): ?>
+                                <button type="submit" name="update_mobil" class="btn btn-amber w-100 mb-2">Simpan Perubahan</button>
+                                <a href="mobil.php" class="btn btn-outline-secondary w-100 rounded-3">Batal</a>
+                            <?php else: ?>
+                                <button type="submit" name="simpan_mobil" class="btn btn-amber w-100">Masukkan ke Garasi</button>
+                            <?php endif; ?>
+                        </form>
+                    </div>
                 </div>
-                <div class="panel-body">
-                    <form method="POST">
-                        <?php if ($editData): ?>
-                            <input type="hidden" name="id_mobil" value="<?= $editData['id_mobil'] ?>">
-                        <?php endif; ?>
-                        <div class="mb-3">
-                            <label class="form-label">Nama / Merek Mobil</label>
-                            <input type="text" name="mobil" class="form-control" placeholder="Contoh: Innova Zenix" value="<?= $editData['mobil'] ?? '' ?>" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Plat Nomor</label>
-                            <input type="text" name="plat_nomor" class="form-control text-uppercase" placeholder="Contoh: B 1234 EKA" value="<?= $editData['plat_nomor'] ?? '' ?>" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Tarif Sewa / Hari (Rp)</label>
-                            <input type="number" name="harga_sewa" class="form-control" step="50000" min="0" value="<?= $editData['harga_sewa'] ?? '350000' ?>" required>
-                        </div>
-                        <div class="mb-4">
-                            <label class="form-label">Status Ketersediaan</label>
-                            <select name="status" class="form-select">
-                                <option value="Tersedia" <?= ($editData['status'] ?? '') == 'Tersedia' ? 'selected' : '' ?>>Tersedia</option>
-                                <option value="Disewa" <?= ($editData['status'] ?? '') == 'Disewa' ? 'selected' : '' ?>>Disewa</option>
-                            </select>
-                        </div>
-                        <?php if ($editData): ?>
-                            <button type="submit" name="update_mobil" class="btn btn-warning w-100 fw-semibold mb-2">Simpan Perubahan</button>
-                            <a href="mobil.php" class="btn btn-outline-secondary w-100">Batal</a>
-                        <?php else: ?>
-                            <button type="submit" name="simpan_mobil" class="btn btn-brand w-100">Simpan Armada</button>
-                        <?php endif; ?>
-                    </form>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="bento-box">
+                    <div class="bento-header">
+                        <span class="fw-bold"><i class="bi bi-car-front-fill text-warning me-2"></i>Daftar Unit Terdaftar</span>
+                        <span class="font-mono small text-secondary"><?= count($mobilList) ?> UNITS</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-cockpit">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Model Kendaraan</th>
+                                    <th>Pelat Nomor</th>
+                                    <th>Tarif / Hari</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php if (empty($mobilList)): ?>
+                                    <tr><td colspan="6" class="text-center py-4 text-secondary">Belum ada unit kendaraan di garasi.</td></tr>
+                                <?php else: ?>
+                                    <?php $no = 1; foreach ($mobilList as $m): ?>
+                                    <tr>
+                                        <td class="font-mono text-secondary"><?= $no++ ?>.</td>
+                                        <td class="fw-bold"><?= htmlspecialchars($m['mobil']) ?></td>
+                                        <td><span class="plate-chassis"><?= htmlspecialchars($m['plat_nomor']) ?></span></td>
+                                        <td class="font-mono text-warning fw-semibold"><?= formatRupiah($m['harga_sewa']) ?></td>
+                                        <td>
+                                            <?php if ($m['status'] == 'Tersedia'): ?>
+                                                <span class="signal-pill signal-ready"><span class="pulse-dot"></span> TERSEDIA</span>
+                                            <?php else: ?>
+                                                <span class="signal-pill signal-busy"><span class="pulse-dot"></span> DISEWA</span>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td class="text-end text-nowrap">
+                                            <a href="?edit=<?= $m['id_mobil'] ?>" class="btn btn-sm btn-outline-warning rounded-3 me-1"><i class="bi bi-pencil"></i> Edit</a>
+                                            <a href="?hapus=<?= $m['id_mobil'] ?>" class="btn btn-sm btn-outline-danger rounded-3" onclick="return confirm('Hapus unit ini dari garasi?')"><i class="bi bi-trash"></i></a>
+                                        </td>
+                                    </tr>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
-
-        <div class="col-lg-8">
-            <div class="panel-card">
-                <div class="panel-header">
-                    <span><i class="bi bi-car-front-fill text-primary me-2"></i>Daftar Unit Kendaraan</span>
-                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25"><?= count($mobilList) ?> Unit</span>
-                </div>
-                <div class="table-responsive">
-                    <table class="table table-clean mb-0">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Kendaraan</th>
-                                <th>Plat Nomor</th>
-                                <th>Tarif / Hari</th>
-                                <th>Status</th>
-                                <th class="text-end">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach ($mobilList as $m): ?>
-                            <tr>
-                                <td class="text-muted fw-semibold">#<?= $m['id_mobil'] ?></td>
-                                <td class="fw-bold"><?= htmlspecialchars($m['mobil']) ?></td>
-                                <td><span class="plate-tag"><?= htmlspecialchars($m['plat_nomor']) ?></span></td>
-                                <td class="fw-semibold text-primary"><?= formatRupiah($m['harga_sewa']) ?></td>
-                                <td>
-                                    <?php if ($m['status'] == 'Tersedia'): ?>
-                                        <span class="pill-status pill-ready"><span class="dot"></span> Tersedia</span>
-                                    <?php else: ?>
-                                        <span class="pill-status pill-rented"><span class="dot"></span> Disewa</span>
-                                    <?php endif; ?>
-                                </td>
-                                <td class="text-end text-nowrap">
-                                    <a href="?edit=<?= $m['id_mobil'] ?>" class="btn btn-sm btn-warning fw-semibold rounded-3 me-1"><i class="bi bi-pencil"></i> Edit</a>
-                                    <a href="?hapus=<?= $m['id_mobil'] ?>" class="btn btn-sm btn-outline-danger rounded-3" onclick="return confirm('Hapus unit mobil ini?')"><i class="bi bi-trash"></i></a>
-                                </td>
-                            </tr>
-                            <?php endforeach; ?>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
+    </main>
 </div>
 
 </body>
