@@ -79,7 +79,7 @@ $trxAktif     = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status_transak
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Command Center - Rentalinaja</title>
+    <title>Dashboard - Rental si Bejo</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="assets/style.css" rel="stylesheet">
@@ -87,182 +87,169 @@ $trxAktif     = $pdo->query("SELECT COUNT(*) FROM transaksi WHERE status_transak
 <body>
 
 <div class="cockpit-shell">
-    <!-- Sidebar Rail -->
+    <!-- Sidebar -->
     <aside class="side-rail">
         <div>
             <a href="index.php" class="brand-cockpit">
-                <span class="brand-emblem"><i class="bi bi-speedometer2"></i></span>
+                <span class="brand-emblem"><i class="bi bi-car-front-fill"></i></span>
                 <div>
-                    <div class="font-display fw-bold fs-5 lh-1">Rentalinaja</div>
-                    <small class="font-mono text-warning" style="font-size: 0.68rem;">COCKPIT v2.0</small>
+                    <div class="fw-bold fs-6 lh-1">Rental si Bejo</div>
+                    <small class="text-muted" style="font-size: 0.72rem;">Admin Panel</small>
                 </div>
             </a>
 
-            <div class="rail-label">Menu Operasional</div>
+            <div class="rail-label">Menu</div>
             <nav>
-                <a href="index.php" class="rail-link active"><i class="bi bi-grid-1x2-fill"></i> Command Center</a>
-                <a href="mobil.php" class="rail-link"><i class="bi bi-car-front-fill"></i> Garasi Armada</a>
-                <a href="penyewa.php" class="rail-link"><i class="bi bi-person-vcard-fill"></i> Data Penyewa</a>
+                <a href="index.php" class="rail-link active"><i class="bi bi-house-door"></i> Dashboard</a>
+                <a href="mobil.php" class="rail-link"><i class="bi bi-car-front"></i> Data Mobil</a>
+                <a href="penyewa.php" class="rail-link"><i class="bi bi-people"></i> Data Penyewa</a>
             </nav>
         </div>
 
-        <div class="pt-3 border-top border-secondary border-opacity-25">
-            <div class="px-2 mb-3">
-                <div class="small text-secondary">Operator Aktif</div>
-                <div class="fw-semibold text-truncate"><?= htmlspecialchars($_SESSION['nama_lengkap']) ?></div>
+        <div class="pt-3 border-top">
+            <div class="px-2 mb-2">
+                <div class="text-muted" style="font-size: 0.72rem;">Masuk sebagai</div>
+                <div class="fw-semibold small text-truncate"><?= htmlspecialchars($_SESSION['nama_lengkap']) ?></div>
             </div>
-            <a href="logout.php" class="btn btn-outline-danger btn-sm w-100 rounded-3 fw-semibold" onclick="return confirm('Keluar dari sistem?')">
-                <i class="bi bi-box-arrow-left me-1"></i> Keluar Sesi
+            <a href="logout.php" class="btn btn-outline-danger btn-sm w-100 rounded-3" onclick="return confirm('Keluar dari akun?')">
+                <i class="bi bi-box-arrow-left me-1"></i> Keluar
             </a>
         </div>
     </aside>
 
-    <!-- Main Deck -->
+    <!-- Konten Utama -->
     <main class="main-deck">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <div>
-                <h3 class="fw-bold mb-1">Command Center</h3>
-                <p class="text-secondary small mb-0">Ringkasan telemetri armada & pencatatan sewa kendaraan.</p>
+                <h4 class="fw-bold mb-1">Dashboard</h4>
+                <p class="text-muted small mb-0">Kelola data mobil, penyewa, dan transaksi sewa.</p>
             </div>
-            <span class="signal-pill signal-amber"><span class="pulse-dot"></span> <?= date('d M Y') ?></span>
+            <span class="text-muted small"><i class="bi bi-calendar3 me-1"></i><?= date('d M Y') ?></span>
         </div>
 
-        <!-- Bento KPI Row -->
+        <!-- Ringkasan Angka -->
         <div class="row g-3 mb-4">
-            <div class="col-sm-6 col-xl-3">
+            <div class="col-6 col-lg-3">
                 <div class="telemetry-tile">
-                    <div class="text-secondary small fw-semibold">TOTAL ARMADA</div>
-                    <div class="font-mono fs-3 fw-bold mt-1"><?= $totalMobil ?> <span class="fs-6 text-secondary fw-normal">UNIT</span></div>
+                    <div class="label-stat">Total Mobil</div>
+                    <div class="value-stat"><?= $totalMobil ?> <span class="fs-6 fw-normal text-muted">unit</span></div>
                 </div>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="telemetry-tile emerald">
-                    <div class="text-secondary small fw-semibold">SIAP JALAN</div>
-                    <div class="font-mono fs-3 fw-bold text-success mt-1"><?= $mobilReady ?> <span class="fs-6 text-secondary fw-normal">UNIT</span></div>
+            <div class="col-6 col-lg-3">
+                <div class="telemetry-tile">
+                    <div class="label-stat">Mobil Tersedia</div>
+                    <div class="value-stat"><?= $mobilReady ?> <span class="fs-6 fw-normal text-muted">unit</span></div>
                 </div>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="telemetry-tile blue">
-                    <div class="text-secondary small fw-semibold">PELANGGAN</div>
-                    <div class="font-mono fs-3 fw-bold text-info mt-1"><?= $totalPenyewa ?> <span class="fs-6 text-secondary fw-normal">ORANG</span></div>
+            <div class="col-6 col-lg-3">
+                <div class="telemetry-tile">
+                    <div class="label-stat">Total Penyewa</div>
+                    <div class="value-stat"><?= $totalPenyewa ?> <span class="fs-6 fw-normal text-muted">orang</span></div>
                 </div>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="telemetry-tile rose">
-                    <div class="text-secondary small fw-semibold">SEWA AKTIF</div>
-                    <div class="font-mono fs-3 fw-bold text-warning mt-1"><?= $trxAktif ?> <span class="fs-6 text-secondary fw-normal">KONTRAK</span></div>
+            <div class="col-6 col-lg-3">
+                <div class="telemetry-tile">
+                    <div class="label-stat">Sewa Berjalan</div>
+                    <div class="value-stat"><?= $trxAktif ?> <span class="fs-6 fw-normal text-muted">transaksi</span></div>
                 </div>
             </div>
         </div>
 
-        <div class="row g-4">
-            <!-- Form Kontrak Sewa -->
-            <div class="col-lg-4">
-                <div class="bento-box">
-                    <div class="bento-header">
-                        <span class="fw-bold"><i class="bi bi-key-fill text-warning me-2"></i>Kontrak Sewa Baru</span>
-                    </div>
-                    <div class="bento-body">
-                        <form method="POST">
-                            <div class="mb-3">
-                                <label class="form-label">Pelanggan / Penyewa</label>
-                                <select name="id_penyewa" class="form-select" required>
-                                    <option value="">-- Pilih Penyewa --</option>
-                                    <?php foreach ($penyewaList as $p): ?>
-                                        <option value="<?= $p['id_penyewa'] ?>"><?= htmlspecialchars($p['nama']) ?> (<?= htmlspecialchars($p['no_hp']) ?>)</option>
-                                    <?php endforeach; ?>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Unit Tersedia</label>
-                                <select name="id_mobil" class="form-select" required>
-                                    <option value="">-- Pilih Armada Ready --</option>
-                                    <?php foreach ($mobilTersedia as $m): ?>
-                                        <option value="<?= $m['id_mobil'] ?>">
-                                            <?= htmlspecialchars($m['mobil']) ?> [<?= htmlspecialchars($m['plat_nomor']) ?>] - <?= formatRupiah($m['harga_sewa']) ?>/hr
-                                        </option>
-                                    <?php endforeach; ?>
-                                </select>
-                            </div>
-                            <div class="row g-2 mb-4">
-                                <div class="col-7">
-                                    <label class="form-label">Tanggal Mulai</label>
-                                    <input type="date" name="tgl_sewa" class="form-control" value="<?= date('Y-m-d') ?>" required>
-                                </div>
-                                <div class="col-5">
-                                    <label class="form-label">Durasi (Hari)</label>
-                                    <input type="number" name="lama_sewa" class="form-control font-mono" min="1" value="1" required>
-                                </div>
-                            </div>
-                            <button type="submit" name="tambah_transaksi" class="btn btn-amber w-100">
-                                <i class="bi bi-lightning-charge-fill me-1"></i> Terbitkan Sewa
-                            </button>
-                        </form>
-                    </div>
-                </div>
+        <!-- Form Tambah Transaksi (Full Width Horizontal) -->
+        <div class="bento-box mb-4">
+            <div class="bento-header">
+                <span>Tambah Transaksi Baru</span>
             </div>
+            <div class="bento-body">
+                <form method="POST" class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                        <label class="form-label">Penyewa</label>
+                        <select name="id_penyewa" class="form-select" required>
+                            <option value="">-- Pilih Penyewa --</option>
+                            <?php foreach ($penyewaList as $p): ?>
+                                <option value="<?= $p['id_penyewa'] ?>"><?= htmlspecialchars($p['nama']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Mobil (Tersedia)</label>
+                        <select name="id_mobil" class="form-select" required>
+                            <option value="">-- Pilih Mobil --</option>
+                            <?php foreach ($mobilTersedia as $m): ?>
+                                <option value="<?= $m['id_mobil'] ?>">
+                                    <?= htmlspecialchars($m['mobil']) ?> - <?= htmlspecialchars($m['plat_nomor']) ?> (<?= formatRupiah($m['harga_sewa']) ?>/hr)
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Tanggal Sewa</label>
+                        <input type="date" name="tgl_sewa" class="form-control" value="<?= date('Y-m-d') ?>" required>
+                    </div>
+                    <div class="col-md-1">
+                        <label class="form-label">Hari</label>
+                        <input type="number" name="lama_sewa" class="form-control" min="1" value="1" required>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" name="tambah_transaksi" class="btn btn-amber w-100">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
 
-            <!-- Log Transaksi -->
-            <div class="col-lg-8">
-                <div class="bento-box">
-                    <div class="bento-header">
-                        <span class="fw-bold"><i class="bi bi-activity text-warning me-2"></i>Log Transaksi Rental</span>
-                        <span class="font-mono small text-secondary"><?= count($transaksiList) ?> RECORDS</span>
-                    </div>
-                    <div class="table-responsive">
-                        <table class="table table-cockpit">
-                            <thead>
-                                <tr>
-                                    <th>No.</th>
-                                    <th>Penyewa</th>
-                                    <th>Unit & Pelat</th>
-                                    <th>Jadwal</th>
-                                    <th>Total Biaya</th>
-                                    <th>Status</th>
-                                    <th class="text-end">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php if (empty($transaksiList)): ?>
-                                    <tr><td colspan="7" class="text-center py-4 text-secondary">Belum ada catatan transaksi.</td></tr>
-                                <?php else: ?>
-                                    <?php $no = 1; foreach ($transaksiList as $t): ?>
-                                    <tr>
-                                        <td class="font-mono text-secondary"><?= $no++ ?>.</td>
-                                        <td class="fw-semibold"><?= htmlspecialchars($t['nama_penyewa']) ?></td>
-                                        <td>
-                                            <div class="fw-semibold mb-1"><?= htmlspecialchars($t['nama_mobil']) ?></div>
-                                            <span class="plate-chassis"><?= htmlspecialchars($t['plat_nomor']) ?></span>
-                                        </td>
-                                        <td>
-                                            <div class="font-mono small"><?= $t['tgl_sewa'] ?></div>
-                                            <small class="text-secondary"><?= $t['lama_sewa'] ?> Hari</small>
-                                        </td>
-                                        <td class="font-mono fw-bold text-warning"><?= formatRupiah($t['total_biaya_hitung']) ?></td>
-                                        <td>
-                                            <?php if ($t['status_transaksi'] == 'Berjalan'): ?>
-                                                <span class="signal-pill signal-amber"><span class="pulse-dot"></span> BERJALAN</span>
-                                            <?php else: ?>
-                                                <span class="signal-pill signal-ready"><span class="pulse-dot"></span> SELESAI</span>
-                                            <?php endif; ?>
-                                        </td>
-                                        <td class="text-end text-nowrap">
-                                            <?php if ($t['status_transaksi'] == 'Berjalan'): ?>
-                                                <a href="?selesai=<?= $t['id_transaksi'] ?>" class="btn btn-sm btn-success fw-semibold rounded-3" onclick="return confirm('Unit sudah kembali dan sewa selesai?')">
-                                                    <i class="bi bi-check2"></i> Selesai
-                                                </a>
-                                            <?php endif; ?>
-                                            <a href="?hapus=<?= $t['id_transaksi'] ?>" class="btn btn-sm btn-outline-danger rounded-3" onclick="return confirm('Hapus log transaksi ini?')">
-                                                <i class="bi bi-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <?php endforeach; ?>
-                                <?php endif; ?>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+        <!-- Tabel Riwayat Transaksi (Full Width) -->
+        <div class="bento-box">
+            <div class="bento-header">
+                <span>Riwayat Transaksi</span>
+                <span class="text-muted small fw-normal"><?= count($transaksiList) ?> data</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-cockpit">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Penyewa</th>
+                            <th>Mobil</th>
+                            <th>Pelat Nomor</th>
+                            <th>Tanggal & Durasi</th>
+                            <th>Total Biaya</th>
+                            <th>Status</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if (empty($transaksiList)): ?>
+                            <tr><td colspan="8" class="text-center py-4 text-muted">Belum ada data transaksi.</td></tr>
+                        <?php else: ?>
+                            <?php $no = 1; foreach ($transaksiList as $t): ?>
+                            <tr>
+                                <td class="text-muted"><?= $no++ ?>.</td>
+                                <td class="fw-medium"><?= htmlspecialchars($t['nama_penyewa']) ?></td>
+                                <td><?= htmlspecialchars($t['nama_mobil']) ?></td>
+                                <td><span class="plate-chassis"><?= htmlspecialchars($t['plat_nomor']) ?></span></td>
+                                <td>
+                                    <span><?= $t['tgl_sewa'] ?></span>
+                                    <span class="text-muted small d-block"><?= $t['lama_sewa'] ?> hari</span>
+                                </td>
+                                <td class="fw-semibold"><?= formatRupiah($t['total_biaya_hitung']) ?></td>
+                                <td>
+                                    <?php if ($t['status_transaksi'] == 'Berjalan'): ?>
+                                        <span class="signal-pill signal-amber">Berjalan</span>
+                                    <?php else: ?>
+                                        <span class="signal-pill signal-ready">Selesai</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <?php if ($t['status_transaksi'] == 'Berjalan'): ?>
+                                        <a href="?selesai=<?= $t['id_transaksi'] ?>" class="btn btn-sm btn-outline-success rounded-3 me-1" onclick="return confirm('Tandai sewa ini sudah selesai?')">Selesai</a>
+                                    <?php endif; ?>
+                                    <a href="?hapus=<?= $t['id_transaksi'] ?>" class="btn btn-sm btn-outline-danger rounded-3" onclick="return confirm('Hapus transaksi ini?')">Hapus</a>
+                                </td>
+                            </tr>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
             </div>
         </div>
     </main>
