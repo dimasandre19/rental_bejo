@@ -37,7 +37,7 @@ $mobilList = $pdo->query("SELECT * FROM mobil ORDER BY id_mobil ASC")->fetchAll(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Mobil - Rental si Bejo</title>
+    <title>Data Mobil - Rental Bejo</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="assets/style.css" rel="stylesheet">
 </head>
@@ -45,7 +45,7 @@ $mobilList = $pdo->query("SELECT * FROM mobil ORDER BY id_mobil ASC")->fetchAll(
 
 <header class="app-navbar">
     <div class="d-flex align-items-center">
-        <a href="index.php" class="app-brand">Rental si Bejo</a>
+        <a href="index.php" class="app-brand">Rental Bejo</a>
         <nav class="app-nav">
             <a href="index.php">Transaksi</a>
             <a href="mobil.php" class="active">Data Mobil</a>

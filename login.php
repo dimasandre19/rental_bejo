@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Rental si Bejo</title>
+    <title>Login - Rental Bejo</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="assets/style.css" rel="stylesheet">
 </head>
@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <div class="auth-card">
     <div class="mb-4">
-        <h4 class="fw-bold mb-1">Rental si Bejo</h4>
+        <h4 class="fw-bold mb-1">Rental Bejo</h4>
         <p class="text-muted small mb-0">Silakan masuk untuk mengelola data rental.</p>
     </div>
 
