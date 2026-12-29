@@ -12,8 +12,3 @@ Aplikasi manajemen rental mobil berbasis web yang dibangun menggunakan **PHP Nat
 - **Backend:** PHP 8+ (PDO Prepared Statements)
 - **Database:** MySQL / MariaDB
 - **Frontend:** HTML5, CSS3 (Custom Cockpit Bento Theme), Bootstrap 5.3, Bootstrap Icons
-
-## Cara Menjalankan di Lokal (XAMPP)
-1. Clone repositori ini ke dalam folder `htdocs` XAMPP:
-   ```bash
-   git clone [https://github.com/username-kamu/rental-si-bejo.git](https://github.com/username-kamu/rental-si-bejo.git)
