@@ -1,322 +1,241 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
-
-:root {
-    --bg-page: #f7f6f2;
-    --bg-surface: #ffffff;
-    --bg-rail: #ffffff;
-    --border-line: #e5e2db;
-    --text-main: #1c1917;
-    --text-muted: #78716c;
-    --primary: #1b4332;
-    --primary-hover: #143326;
-    --primary-soft: #ecfdf5;
-    --danger: #b91c1c;
-    --danger-soft: #fef2f2;
-    --warn-text: #92400e;
-    --warn-soft: #fef3c7;
-}
-
 * {
     box-sizing: border-box;
 }
 
 body {
-    background-color: var(--bg-page);
-    color: var(--text-main);
-    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6;
+    color: #111827;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
     margin: 0;
     min-height: 100vh;
 }
 
-.font-mono {
-    font-family: 'JetBrains Mono', monospace;
-}
-
-/* Layout Utama */
-.cockpit-shell {
-    display: flex;
-    min-height: 100vh;
-}
-
-/* Sidebar Kiri */
-.side-rail {
-    width: 240px;
-    background: var(--bg-rail);
-    border-right: 1px solid var(--border-line);
-    padding: 1.5rem 1rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-}
-
-.brand-cockpit {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0.4rem 0.5rem;
-    margin-bottom: 1.75rem;
-    text-decoration: none;
-    color: var(--text-main);
-}
-
-.brand-emblem {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: var(--primary);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-}
-
-.rail-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #a8a29e;
-    font-weight: 600;
-    padding: 0 0.65rem;
-    margin-bottom: 0.4rem;
-}
-
-.rail-link {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0.62rem 0.75rem;
-    border-radius: 8px;
-    color: #57534e;
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 500;
-    margin-bottom: 2px;
-    transition: background 0.15s ease, color 0.15s ease;
-}
-
-.rail-link:hover {
-    background: #f5f5f4;
-    color: var(--text-main);
-}
-
-.rail-link.active {
-    background: var(--primary-soft);
-    color: var(--primary);
-    font-weight: 600;
-}
-
-/* Area Konten */
-.main-deck {
-    flex: 1;
-    padding: 2rem 2.25rem;
-    max-width: 100%;
-    overflow-x: hidden;
-}
-
-/* Kartu & Panel */
-.bento-box {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-line);
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.bento-header {
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--border-line);
+/* Top Navbar Sederhana */
+.app-navbar {
+    background-color: #1f2937;
+    border-bottom: 1px solid #111827;
+    padding: 0 1.25rem;
+    height: 52px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #ffffff;
-    font-size: 0.95rem;
-    font-weight: 600;
 }
 
-.bento-body {
-    padding: 1.25rem;
-}
-
-/* Kartu Statistik Bersih */
-.telemetry-tile {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-line);
-    border-radius: 12px;
-    padding: 1.15rem 1.25rem;
-}
-
-.telemetry-tile .label-stat {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    font-weight: 500;
-}
-
-.telemetry-tile .value-stat {
-    font-size: 1.55rem;
+.app-brand {
+    color: #ffffff;
     font-weight: 700;
-    color: var(--text-main);
-    margin-top: 4px;
-    letter-spacing: -0.02em;
+    font-size: 15px;
+    text-decoration: none;
+    margin-right: 2rem;
 }
 
-/* Form Input */
-.form-label {
-    font-size: 0.8rem;
+.app-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+}
+
+.app-nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 13.5px;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+.app-nav a:hover {
+    color: #ffffff;
+    background-color: #374151;
+}
+
+.app-nav a.active {
+    color: #ffffff;
+    background-color: #111827;
     font-weight: 600;
-    color: #44403c;
-    margin-bottom: 0.35rem;
+}
+
+/* Container Konten */
+.app-container {
+    max-width: 1180px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+/* Header Halaman */
+.page-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #d1d5db;
+}
+
+.page-title-row h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+    color: #111827;
+}
+
+.summary-inline {
+    font-size: 13px;
+    color: #4b5563;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.summary-inline strong {
+    color: #111827;
+}
+
+/* Kotak Panel Datar */
+.panel {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    margin-bottom: 1.25rem;
+}
+
+.panel-head {
+    padding: 0.65rem 1rem;
+    background-color: #f9fafb;
+    border-bottom: 1px solid #d1d5db;
+    font-weight: 600;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.panel-body {
+    padding: 1rem;
+}
+
+/* Form Kontrol Tegas */
+.form-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.25rem;
 }
 
 .form-control, .form-select {
-    background-color: #ffffff;
-    border: 1px solid #d6d3d1;
-    color: var(--text-main);
-    border-radius: 8px;
-    padding: 0.58rem 0.85rem;
-    font-size: 0.9rem;
+    font-size: 13.5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 0.45rem 0.65rem;
+    color: #111827;
 }
 
 .form-control:focus, .form-select:focus {
-    background-color: #ffffff;
-    color: var(--text-main);
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.12);
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
 }
 
-/* Tombol Utama */
-.btn-amber {
-    background: var(--primary);
+.btn-flat {
+    background-color: #1f2937;
     color: #ffffff;
-    font-weight: 600;
-    border: none;
-    border-radius: 8px;
-    padding: 0.62rem 1.1rem;
-    font-size: 0.9rem;
-    transition: background 0.15s ease;
+    border: 1px solid #1f2937;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 0.45rem 0.9rem;
 }
 
-.btn-amber:hover {
-    background: var(--primary-hover);
+.btn-flat:hover {
+    background-color: #111827;
     color: #ffffff;
 }
 
-/* Tabel Bersih */
-.table-cockpit {
-    --bs-table-bg: transparent;
-    --bs-table-color: var(--text-main);
-    --bs-table-border-color: #eeece7;
-    margin-bottom: 0;
+/* Tabel Konvensional */
+.table-plain {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 13.5px;
 }
 
-.table-cockpit thead th {
-    background: #faf9f6;
-    color: var(--text-muted);
-    font-size: 0.74rem;
+.table-plain thead th {
+    background-color: #f9fafb;
+    color: #374151;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 0.85rem 1.1rem;
-    border-bottom: 1px solid var(--border-line);
+    font-size: 12.5px;
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid #d1d5db;
     white-space: nowrap;
 }
 
-.table-cockpit tbody td {
-    padding: 0.9rem 1.1rem;
+.table-plain tbody td {
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid #e5e7eb;
     vertical-align: middle;
-    font-size: 0.9rem;
 }
 
-.table-cockpit tbody tr:hover {
-    background: #faf9f6;
+.table-plain tbody tr:last-child td {
+    border-bottom: none;
 }
 
-/* Pelat Nomor (Tetap 1 Baris) */
-.plate-chassis {
-    font-family: 'JetBrains Mono', monospace;
+.table-plain tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* Plat & Status Sederhana */
+.plat-text {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12.5px;
     font-weight: 600;
-    font-size: 0.78rem;
-    background: #f5f5f4;
-    color: #1c1917;
-    border: 1px solid #d6d3d1;
-    padding: 3px 8px;
-    border-radius: 5px;
-    display: inline-block;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    padding: 2px 6px;
+    border-radius: 3px;
     white-space: nowrap;
 }
 
-/* Status Pill Polos (Tanpa Glow) */
-.signal-pill {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 0.75rem;
+.status-tag {
+    font-size: 12px;
     font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
     white-space: nowrap;
+    display: inline-block;
 }
 
-.signal-ready {
-    background: var(--primary-soft);
-    color: var(--primary);
+.tag-green {
+    background: #dcfce7;
+    color: #166534;
 }
 
-.signal-busy {
-    background: var(--danger-soft);
-    color: var(--danger);
+.tag-yellow {
+    background: #fef9c3;
+    color: #854d0e;
 }
 
-.signal-amber {
-    background: var(--warn-soft);
-    color: var(--warn-text);
+.tag-red {
+    background: #fee2e2;
+    color: #991b1b;
 }
 
-/* Auth Split Screen */
-.auth-split {
+/* Halaman Login & Register Polos */
+.auth-page {
     min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--bg-page);
-}
-
-.auth-showcase {
-    background: var(--primary);
-    color: #f0fdf4;
-    padding: 3.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.auth-panel {
+    background-color: #f3f4f6;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2rem;
+    padding: 1rem;
 }
 
-.auth-box {
+.auth-card {
     width: 100%;
-    max-width: 400px;
+    max-width: 380px;
     background: #ffffff;
-    border: 1px solid var(--border-line);
-    border-radius: 14px;
-    padding: 2rem;
-}
-
-@media (max-width: 992px) {
-    .cockpit-shell { flex-direction: column; }
-    .side-rail {
-        width: 100%;
-        height: auto;
-        position: static;
-        flex-direction: row;
-        align-items: center;
-        padding: 0.9rem 1rem;
-        border-right: none;
-        border-bottom: 1px solid var(--border-line);
-    }
-    .auth-split { grid-template-columns: 1fr; }
-    .auth-showcase { display: none; }
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 1.75rem;
 }
