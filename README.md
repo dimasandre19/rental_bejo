@@ -1,4 +1,4 @@
-# Rental si Bejo — Sistem Manajemen Rental Mobil
+# Rental Bejo — Sistem Manajemen Rental Mobil
 
 Aplikasi manajemen rental mobil berbasis web yang dibangun menggunakan **PHP Native (PDO)** dan **MySQL**, dengan antarmuka datar (*flat minimalist*) yang bersih dan mudah digunakan.
 
